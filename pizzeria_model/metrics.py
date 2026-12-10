@@ -26,7 +26,6 @@ def aggregate(samples):
     h = np.sum(hits,axis=0)
     t = np.sum(times,axis=0)
     pct = 100*h/np.maximum(n,1)
-    # Cluster-level ratio standard errors account for variation between shifts.
     k = len(samples)
     residual = np.asarray(hits)*100-np.asarray(counts)*pct
     error = 1.96*np.std(residual,axis=0,ddof=1)*np.sqrt(k)/np.maximum(n,1) if k>1 else np.zeros(2)
