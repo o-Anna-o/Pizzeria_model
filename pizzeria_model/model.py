@@ -32,7 +32,7 @@ class Order:
 
 
 class Pool:
-    """FIFO SimPy requests and numbered channels, with time-weighted counters."""
+    """FIFO"""
     def __init__(self, env, capacity):
         self.resource = simpy.Resource(env, capacity)
         self.free = list(range(1,capacity+1))

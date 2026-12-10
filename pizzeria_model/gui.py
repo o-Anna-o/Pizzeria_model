@@ -12,14 +12,13 @@ from journal import failure, logger
 app = Dash(__name__,title="Модель Пиццерии",update_title=None)
 @app.server.before_request
 def handle_previous_layout():
-    """Reject obsolete callback inputs while keeping other callbacks active."""
     if request.path != "/_dash-update-component" or request.method != "POST":
         return
     body = request.get_json(silent=True) or {}
     output = body.get("output", "")
     callback = app.callback_map.get(output)
     if output == "..visual.style...experimental.style...nav.style...workspace.className..":
-        # Already-open pages still request this formerly server-side callback.
+
         experimental = any(f.get("id") == "tab" and f.get("value") == "Эксперимент"
                            for f in body.get("inputs", []))
         hidden = {"display": "none"}

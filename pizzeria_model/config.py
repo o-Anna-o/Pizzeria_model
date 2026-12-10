@@ -23,10 +23,10 @@ NAMES = ("Повара","Печные модули","Упаковщики","Ку
 @dataclass(frozen=True)
 class Config:
     demand: int = 45
-    cooks: int = 5
-    ovens: int = 6
+    cooks: int = 6
+    ovens: int = 5
     packers: int = 7
-    couriers: int = 20
+    couriers: int = 14
 
     def __post_init__(self):
         if self.demand not in DEMAND:
